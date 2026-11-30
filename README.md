@@ -230,10 +230,10 @@ The key principle is to evaluate suppliers using multiple dimensions rather than
 supplier-intelligence-procurement-analytics/
 │
 ├── SQL/
-│   ├── supplier_performance.sql
-│   ├── supplier_quality.sql
-│   ├── cost_optimization.sql
-│   └── ...
+│   ├── 00_kpi_validation.sql
+│   ├── 01_supplier_performance.sql
+│   ├── 02_supplier_quality.sql
+│   ├── 03_cost_optimization.sql
 │
 ├── README.md
 │
