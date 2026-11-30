@@ -3,6 +3,7 @@
 **A data analytics portfolio project focused on supplier performance, purchasing spend, quality analysis and cost optimization using MySQL and Power BI.**
 
 ---
+<img width="1328" height="745" alt="image" src="https://github.com/user-attachments/assets/b451cafe-13a6-400e-ad21-a4c64723eaaa" />
 
 ## Project Overview
 
