@@ -34,12 +34,14 @@ The Power BI report consists of four analytical pages:
 - Average delivered order value
 - Spend analysis by supplier and product category
 - Purchasing trends over time
+<img width="1328" height="745" alt="Screenshot 2026-11-30 184320" src="https://github.com/user-attachments/assets/9834f829-5575-4211-b569-f46d6a16628c" />
 
 ### 2. Supplier Performance
 - On-Time Delivery (OTD)
 - Average delivery variance
 - Supplier performance comparison
 - Identification of suppliers with potential delivery risks
+<img width="1321" height="745" alt="Screenshot 2026-11-30 184739" src="https://github.com/user-attachments/assets/4cf70b5d-dc74-4059-8f9f-83dd5129b794" />
 
 ### 3. Supplier Quality
 - Defect rate analysis
@@ -47,6 +49,7 @@ The Power BI report consists of four analytical pages:
 - Supplier quality comparison
 - Quality status classification
 - Identification of suppliers requiring monitoring
+<img width="1322" height="746" alt="image" src="https://github.com/user-attachments/assets/bfe67fff-c2a4-48dd-bd55-678c694afb1c" />
 
 ### 4. Cost Optimization
 - Estimated potential savings
@@ -54,6 +57,7 @@ The Power BI report consists of four analytical pages:
 - Weighted average unit price comparison
 - Supplier cost and performance prioritization
 - Identification of negotiation opportunities
+<img width="1322" height="746" alt="image" src="https://github.com/user-attachments/assets/ea67f6c5-1064-43af-a962-d9dc2074a676" />
 
 ## Tools & Technologies
 
