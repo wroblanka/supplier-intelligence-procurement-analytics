@@ -2,134 +2,265 @@
 
 **A data analytics portfolio project focused on supplier performance, purchasing spend, quality analysis and cost optimization using MySQL and Power BI.**
 
+This project demonstrates how procurement data can be transformed into actionable business insights to support supplier management, performance monitoring and cost optimization decisions.
+<img width="1328" height="745" alt="Screenshot 2026-11-30 184320" src="https://github.com/user-attachments/assets/fd33cf11-9bd9-4b5a-a255-cb1542043fef" />
+
 ---
-<img width="1328" height="745" alt="image" src="https://github.com/user-attachments/assets/b451cafe-13a6-400e-ad21-a4c64723eaaa" />
 
 ## Project Overview
 
-This project demonstrates how procurement data can be transformed into actionable business insights.
+The objective of this project is to build an analytical solution that provides a consolidated view of supplier performance and purchasing activity.
 
-The goal is to provide a consolidated view of supplier performance, identify potential cost-saving opportunities, monitor product quality and support data-driven procurement decisions.
+The solution combines SQL-based data analysis in MySQL with an interactive Power BI dashboard.
 
-The solution combines SQL-based data analysis with an interactive Power BI dashboard.
+It focuses on four key areas:
+
+- Purchasing spend analysis
+- Supplier delivery performance
+- Supplier quality monitoring
+- Cost optimization and savings opportunities
+
+The project uses a fictional dataset created for portfolio and demonstration purposes. It does not contain confidential company or Align Technology data.
 
 ## Business Questions
 
-The dashboard is designed to help answer the following questions:
+The analysis was designed to answer the following business questions:
 
-- How much are we spending, and which suppliers and categories account for the largest share?
-- Which suppliers consistently deliver on time?
-- Which suppliers have the highest defect rates?
-- Where are the biggest potential cost-saving opportunities?
-- Which suppliers require further investigation based on cost and performance?
+1. Where is the purchasing budget being spent?
+2. Which suppliers have the highest financial impact?
+3. Which suppliers consistently meet delivery commitments?
+4. Which suppliers show potential quality issues?
+5. Where are the biggest cost-saving opportunities?
+6. Which suppliers should be prioritized for further investigation or negotiation?
+
+---
 
 ## Dashboard Overview
 
-The Power BI report consists of four analytical pages:
+The Power BI report consists of four analytical pages.
 
 ### 1. Supplier Intelligence – Executive Overview
+
+Provides a high-level overview of purchasing spend and the supplier base.
+
+Key metrics and analysis:
 - Total purchasing spend
 - Active supplier base
 - Number of purchase orders
 - Average delivered order value
 - Spend analysis by supplier and product category
 - Purchasing trends over time
-<img width="1328" height="745" alt="Screenshot 2026-11-30 184320" src="https://github.com/user-attachments/assets/9834f829-5575-4211-b569-f46d6a16628c" />
+
+**Business value:** Helps identify spending concentration, key suppliers and purchasing patterns that may require further investigation.
+
+<img width="1328" height="745" alt="Screenshot 2026-11-30 184320" src="https://github.com/user-attachments/assets/02718a9c-1e3f-42da-9bcc-328e862b12a3" />
+
 
 ### 2. Supplier Performance
+
+Evaluates supplier delivery reliability and operational performance.
+
+Key metrics and analysis:
 - On-Time Delivery (OTD)
-- Average delivery variance
+- Average delivery variance in days
 - Supplier performance comparison
-- Identification of suppliers with potential delivery risks
-<img width="1321" height="745" alt="Screenshot 2026-11-30 184739" src="https://github.com/user-attachments/assets/4cf70b5d-dc74-4059-8f9f-83dd5129b794" />
+- Supplier scorecard
+- Supplier performance by location
+
+**Business value:** Helps identify suppliers with delivery issues and supports supplier performance reviews and operational risk assessment.
+
+<img width="1321" height="745" alt="Screenshot 2026-11-30 184739" src="https://github.com/user-attachments/assets/d471c1f7-8b92-45e8-9933-64f47b37bf4a" />
 
 ### 3. Supplier Quality
-- Defect rate analysis
-- Inspected and defective quantities
+
+Monitors supplier quality using inspection results and defect rates.
+
+Key metrics and analysis:
+- Defect rate
+- Inspected units
+- Defective units
 - Supplier quality comparison
 - Quality status classification
-- Identification of suppliers requiring monitoring
-<img width="1322" height="746" alt="image" src="https://github.com/user-attachments/assets/bfe67fff-c2a4-48dd-bd55-678c694afb1c" />
+- Suppliers with the highest defect rates
+
+**Business value:** Helps identify suppliers requiring closer quality monitoring or corrective actions.
+
+<img width="1322" height="746" alt="Screenshot 2026-11-30 184930" src="https://github.com/user-attachments/assets/a953ea3e-ee21-464c-bb12-a1d9d704273d" />
 
 ### 4. Cost Optimization
+
+Identifies potential savings opportunities by comparing supplier prices for the same products.
+
+Key metrics and analysis:
 - Estimated potential savings
+- Products analyzed
+- Suppliers with high cost opportunities
 - Supplier price benchmarking
 - Weighted average unit price comparison
 - Supplier cost and performance prioritization
-- Identification of negotiation opportunities
-<img width="1322" height="746" alt="image" src="https://github.com/user-attachments/assets/ea67f6c5-1064-43af-a962-d9dc2074a676" />
 
-## Tools & Technologies
+**Business value:** Helps procurement teams identify potential negotiation opportunities while considering supplier delivery performance and quality.
 
-| Technology | Application |
+<img width="1322" height="746" alt="Screenshot 2026-11-30 184948" src="https://github.com/user-attachments/assets/a0b59fac-1551-4c50-9271-cf5f5a5227ee" />
+
+---
+
+## Data Model & Database
+
+The project uses a relational MySQL database named `procurement_analytics`.
+
+The database contains the following main tables:
+
+| Table | Description |
 |---|---|
-| MySQL 8.4 | Data storage, SQL analysis and analytical views |
-| SQL | Joins, aggregations, CTEs, CASE WHEN, window functions |
-| Power BI | Interactive dashboards and data visualization |
-| DAX | Business metrics and KPI calculations |
-| Power Query | Data preparation and transformation |
-| GitHub | Project documentation and version control |
+| `suppliers` | Supplier information and attributes |
+| `products` | Product details and categories |
+| `purchase_orders` | Purchase order information and dates |
+| `purchase_order_lines` | Products, quantities, prices and discounts within orders |
+| `deliveries` | Actual delivery dates and delivered quantities |
+| `quality_records` | Inspection quantities and defect information |
 
-## Key Metrics & Methodology
+Analytical SQL views were created to prepare data for reporting:
 
-**On-Time Delivery (OTD)**
+- `vw_supplier_performance`
+- `vw_supplier_quality`
+- `vw_cost_optimization`
+- `vw_supplier_cost_risk`
 
-Percentage of delivered orders received on or before the expected delivery date.
+The model combines purchasing, supplier, delivery and quality data to support a consistent analytical view.
+
+---
+
+## SQL Analysis
+
+SQL was used to transform and aggregate raw data, calculate KPIs and prepare analytical datasets for Power BI.
+
+Key techniques include:
+
+- JOINs across multiple related tables
+- GROUP BY and aggregate functions
+- COUNT(DISTINCT) for unique order calculations
+- CASE WHEN for conditional KPI calculations
+- Common Table Expressions (CTEs)
+- Window functions for supplier price benchmarking
+- NULLIF to prevent division-by-zero errors
+- Data aggregation and analytical views
+
+The SQL scripts used in the project are available in the `SQL` folder.
+
+---
+
+## KPI Definitions & Methodology
+
+### On-Time Delivery (OTD)
+
+Measures the percentage of delivered orders received on or before the expected delivery date.
 
 `OTD = On-time delivered orders / Total delivered orders × 100`
 
-**Defect Rate**
+In this project, the calculation is based on distinct delivered orders.
 
-Percentage of defective units compared to the total number of inspected units.
+### Defect Rate
+
+Measures the percentage of inspected units identified as defective.
 
 `Defect Rate = Defective units / Inspected units × 100`
 
-**Potential Savings**
+### Weighted Average Unit Price
 
-Estimated savings based on the difference between a supplier's weighted average unit price and the lowest observed weighted average price for the same product, multiplied by the purchased quantity.
+Used to compare supplier prices while accounting for differences in purchased quantities.
 
-`Potential Savings = Price Gap × Purchased Quantity`
+`Weighted Average Unit Price = Total Spend / Total Purchased Quantity`
 
-These metrics are used to identify performance gaps, assess supplier risk and highlight areas for further procurement analysis.
+### Potential Savings
+
+Estimates the savings opportunity by comparing a supplier's weighted average unit price with the lowest observed weighted average price for the same product.
+
+`Potential Savings = (Supplier Price - Benchmark Price) × Purchased Quantity`
+
+The benchmark is based on the lowest observed supplier weighted average unit price for the same product in the analyzed dataset.
+
+**Important:** Potential savings are estimates, not guaranteed savings. Before taking action, procurement teams should validate product specifications, quality, order volumes, contractual conditions, delivery terms and supplier capacity.
+
+### Supplier Risk Classification
+
+The demonstration dashboard uses illustrative thresholds to group suppliers by delivery and quality performance.
+
+These thresholds are defined for this portfolio project and do not represent official company standards.
+
+### Quality Classification
+
+The demonstration model uses defect-rate thresholds and inspection volume to classify supplier quality performance. Suppliers with insufficient inspection volume are classified separately as `Limited Data`.
+
+The thresholds are illustrative and should be validated against business requirements before being used operationally.
+
+---
 
 ## Key Business Insights
 
-The analysis supports several procurement activities:
+The dashboard is designed to support several types of business decisions:
 
-- Identifying suppliers with high purchasing spend and potential delivery risks.
-- Highlighting products with significant price differences across suppliers.
-- Identifying suppliers with quality issues that may require corrective actions.
-- Supporting supplier negotiations with data-driven price benchmarks.
-- Prioritizing opportunities based on both financial impact and supplier performance.
+- Identify suppliers and categories with the highest purchasing spend.
+- Investigate suppliers with low on-time delivery performance.
+- Monitor defect rates and identify potential quality concerns.
+- Compare supplier prices for the same products.
+- Prioritize suppliers with both high savings potential and performance risks.
+- Support fact-based supplier reviews and negotiation preparation.
 
-## Data & Assumptions
+The key principle is to evaluate suppliers using multiple dimensions rather than selecting suppliers based on price alone.
 
-The project uses a fictional procurement dataset created for portfolio and demonstration purposes.
+---
 
-The data includes suppliers, products, purchase orders, order lines, deliveries and quality inspection records.
+## Technologies Used
 
-The cost-saving figures represent estimated opportunities, not confirmed or guaranteed savings.
+| Technology | Application |
+|---|---|
+| MySQL | Relational database, data analysis and SQL views |
+| SQL | Data transformation, KPI calculations and benchmarking |
+| Power BI | Interactive dashboard and data visualization |
+| DAX | Measures and analytical calculations |
+| Power Query | Data preparation and transformation |
+| GitHub | Version control and project documentation |
 
-Supplier risk categories and quality thresholds are illustrative assumptions created for this project. They do not represent official company policies or procurement standards.
+---
 
-## Repository Structure
+## Project Structure
 
 ```text
 supplier-intelligence-procurement-analytics/
 │
 ├── SQL/
-│   ├── 01_executive_overview.sql
-│   ├── 02_delivery_performance.sql
-│   ├── 03_supplier_quality.sql
-│   └── 04_cost_optimization.sql
+│   ├── supplier_performance.sql
+│   ├── supplier_quality.sql
+│   ├── cost_optimization.sql
+│   └── ...
 │
 ├── README.md
 │
 └── Supplier_Intelligence_Analytics.pbix
 ```
 
-## Project Objective
+---
 
-This project demonstrates my ability to combine business understanding, SQL analysis and Power BI development to turn procurement data into meaningful insights.
+## Project Scope & Limitations
 
-It reflects my interest in data-driven decision-making, supplier analytics and continuous improvement of business processes.
+This is a fictional portfolio project created to demonstrate data analytics skills in a procurement context.
+
+- The dataset is synthetic and created for demonstration purposes.
+- Supplier risk and quality thresholds are illustrative.
+- Price benchmarks are based on observed prices within the dataset.
+- Potential savings are theoretical estimates and require business validation.
+- The dashboard is not connected to a live procurement system.
+
+The analysis demonstrates an approach to procurement reporting and decision support rather than an official procurement methodology.
+
+---
+
+## Author
+
+**Ania Wróbel**
+
+Business & Data Analyst | SQL | Power BI | Process Automation
+
+[GitHub Profile](https://github.com/wroblanka)
+
